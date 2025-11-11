@@ -1,63 +1,66 @@
 import Section from "@/components/site/Section";
 import TiltCard from "@/components/site/TiltCard";
-import { useEffect, useMemo, useState } from "react";
 
-interface Product {
-  id: string;
-  name: string;
-  tagline?: string | null;
-  description?: string | null;
-  keyCapabilities?: string[] | null;
-  technology?: string | null;
-  clientsCountDisplay?: string | null;
-  clientsRegion?: string | null;
-  order?: number | null;
-  enabled?: boolean | null;
-}
+const PRODUCTS = [
+  {
+    id: "retailflow",
+    name: "RetailFlow ERP",
+    tagline: "Supermarkets made smarter.",
+    description: "Complete retail management system for scale and compliance.",
+    keyCapabilities: [
+      "Inventory Management",
+      "Sales Analytics",
+      "Multi-store Operations",
+    ],
+    technology: "React.js, Node.js, PostgreSQL",
+    clientsCountDisplay: "500+",
+    clientsRegion: "Clients",
+  },
+  {
+    id: "financeflow",
+    name: "FinanceFlow NBFC Platform",
+    tagline: "Redefining digital lending.",
+    description: "Digital lending platform for NBFCs and financial institutions.",
+    keyCapabilities: [
+      "Loan Management",
+      "Risk Assessment",
+      "Digital Onboarding",
+    ],
+    technology: "React.js, Node.js, PostgreSQL",
+    clientsCountDisplay: "200+",
+    clientsRegion: "Clients",
+  },
+  {
+    id: "mepflow",
+    name: "MEPFlow Planner",
+    tagline: "Deliver projects with confidence.",
+    description: "Project management and resource planning for MEP contractors.",
+    keyCapabilities: [
+      "Project Scheduling",
+      "Resource Allocation",
+      "Site Monitoring",
+    ],
+    technology: "React.js, Node.js, PostgreSQL",
+    clientsCountDisplay: "150+",
+    clientsRegion: "Clients",
+  },
+  {
+    id: "databridge",
+    name: "DataBridge",
+    tagline: "Connect your data ecosystem.",
+    description: "Enterprise data integration and orchestration platform.",
+    keyCapabilities: [
+      "Data Integration",
+      "Real-time Sync",
+      "API Management",
+    ],
+    technology: "React.js, Node.js, PostgreSQL",
+    clientsCountDisplay: "100+",
+    clientsRegion: "Clients",
+  },
+];
 
 export default function Products() {
-  const [products, setProducts] = useState<Product[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let canceled = false;
-    (async () => {
-      try {
-        const res = await fetch("/api/products", { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const arr = await res.json();
-        if (canceled) return;
-        const list: Product[] = Array.isArray(arr)
-          ? arr.filter((p: any) => p && p.enabled !== false)
-          : [];
-        setProducts(list);
-      } catch (e: any) {
-        if (!canceled) setError(e?.message || "Failed to load products");
-      }
-    })();
-    return () => {
-      canceled = true;
-    };
-  }, []);
-
-  const ordered = useMemo(() => {
-    const arr = Array.isArray(products) ? products : [];
-    return [...arr].sort((a, b) => (a.order || 0) - (b.order || 0));
-  }, [products]);
-
-  if (error) {
-    return (
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        <Section>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-foreground">
-            Products
-          </h1>
-          <p className="mt-4 text-foreground/85">Unable to load products.</p>
-        </Section>
-      </div>
-    );
-  }
-
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
       <Section>
@@ -70,64 +73,8 @@ export default function Products() {
         </p>
       </Section>
 
-      <Section
-        className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6"
-        delay={0.05}
-      >
-        {(ordered.length ? ordered : []).map((p) => (
-          <TiltCard key={p.id} className="h-full">
-            <div className="flex items-start gap-5">
-              {/* Infographic counter */}
-              <div className="flex-shrink-0">
-                <div className="h-20 w-20 rounded-full glass-card border border-primary/20 flex items-center justify-center">
-                  <div className="text-xl font-extrabold text-foreground">
-                    {p.clientsCountDisplay || "—"}
-                  </div>
-                </div>
-                <div className="mt-2 text-xs text-foreground/80 text-center max-w-[6rem]">
-                  {p.clientsRegion || "Clients"}
-                </div>
-              </div>
-
-              <div className="min-w-0">
-                <div className="text-2xl font-bold text-foreground">
-                  {p.name}
-                </div>
-                {p.tagline && (
-                  <div className="mt-1 text-primary/100 font-semibold">
-                    {p.tagline}
-                  </div>
-                )}
-                {p.description && (
-                  <p className="mt-3 text-sm text-foreground/85">
-                    {p.description}
-                  </p>
-                )}
-
-                {Array.isArray(p.keyCapabilities) &&
-                  p.keyCapabilities.length > 0 && (
-                    <ul className="mt-4 text-sm text-foreground/90 list-disc pl-5 space-y-1">
-                      {p.keyCapabilities.map((k, i) => (
-                        <li key={i}>{k}</li>
-                      ))}
-                    </ul>
-                  )}
-
-                {p.technology && (
-                  <div className="mt-4 text-xs text-foreground/80">
-                    <span className="inline-block rounded-full border border-primary/20 px-2 py-1 bg-primary/10">
-                      Tech: {p.technology}
-                    </span>
-                  </div>
-                )}
-              </div>
-            </div>
-          </TiltCard>
-        ))}
-      </Section>
-
       {/* ScaNova Section */}
-      <Section className="mt-16" delay={0.1}>
+      <Section className="mt-10" delay={0.05}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           {/* Left: Image */}
           <div className="order-2 lg:order-1">
@@ -194,6 +141,58 @@ export default function Products() {
             </div>
           </div>
         </div>
+      </Section>
+
+      {/* Product Tiles Section */}
+      <Section
+        className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-6"
+        delay={0.1}
+      >
+        {PRODUCTS.map((p) => (
+          <TiltCard key={p.id} className="h-full">
+            <div className="flex items-start gap-5">
+              {/* Infographic counter */}
+              <div className="flex-shrink-0">
+                <div className="h-20 w-20 rounded-full glass-card border border-primary/20 flex items-center justify-center">
+                  <div className="text-xl font-extrabold text-foreground">
+                    {p.clientsCountDisplay}
+                  </div>
+                </div>
+                <div className="mt-2 text-xs text-foreground/80 text-center max-w-[6rem]">
+                  {p.clientsRegion}
+                </div>
+              </div>
+
+              <div className="min-w-0">
+                <div className="text-2xl font-bold text-foreground">
+                  {p.name}
+                </div>
+                <div className="mt-1 text-primary/100 font-semibold">
+                  {p.tagline}
+                </div>
+                <p className="mt-3 text-sm text-foreground/85">
+                  {p.description}
+                </p>
+
+                {p.keyCapabilities && p.keyCapabilities.length > 0 && (
+                  <ul className="mt-4 text-sm text-foreground/90 list-disc pl-5 space-y-1">
+                    {p.keyCapabilities.map((k, i) => (
+                      <li key={i}>{k}</li>
+                    ))}
+                  </ul>
+                )}
+
+                {p.technology && (
+                  <div className="mt-4 text-xs text-foreground/80">
+                    <span className="inline-block rounded-full border border-primary/20 px-2 py-1 bg-primary/10">
+                      Tech: {p.technology}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </div>
+          </TiltCard>
+        ))}
       </Section>
     </div>
   );
