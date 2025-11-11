@@ -93,7 +93,10 @@ export default function Products() {
               AI-Driven Contextual Intelligence Platform
             </p>
             <p className="mt-4 text-foreground/85">
-              ScaNova is a flagship AI platform powered by our proprietary pretrained model MYRA. It seamlessly extracts, understands, and integrates content into real-world business contexts—enabling organizations to transform raw data into actionable intelligence.
+              ScaNova is a flagship AI platform powered by our proprietary
+              pretrained model MYRA. It seamlessly extracts, understands, and
+              integrates content into real-world business contexts—enabling
+              organizations to transform raw data into actionable intelligence.
             </p>
 
             {/* Current Capabilities */}
@@ -102,16 +105,24 @@ export default function Products() {
                 Current Capabilities
               </h3>
               <p className="mt-2 text-sm text-foreground/85">
-                ScaNova currently delivers contextual data extraction from invoices and structured documents, powered by an advanced combination of AI and OCR.
+                ScaNova currently delivers contextual data extraction from
+                invoices and structured documents, powered by an advanced
+                combination of AI and OCR.
               </p>
               <ul className="mt-3 space-y-2 text-sm text-foreground/90">
                 <li className="flex items-start gap-3">
                   <span className="text-primary flex-shrink-0">•</span>
-                  <span><strong>API Integration:</strong> Enables smooth integration with existing enterprise applications.</span>
+                  <span>
+                    <strong>API Integration:</strong> Enables smooth integration
+                    with existing enterprise applications.
+                  </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-primary flex-shrink-0">•</span>
-                  <span><strong>Custom Solutions:</strong> Tailored configurations for industry-specific workflows.</span>
+                  <span>
+                    <strong>Custom Solutions:</strong> Tailored configurations
+                    for industry-specific workflows.
+                  </span>
                 </li>
               </ul>
             </div>
@@ -123,16 +134,24 @@ export default function Products() {
               </h3>
               <div className="mt-4 grid grid-cols-2 gap-3">
                 <div className="rounded-lg border border-primary/20 bg-primary/5 px-3 py-2">
-                  <div className="text-sm font-semibold text-foreground">RetailFlow ERP</div>
+                  <div className="text-sm font-semibold text-foreground">
+                    RetailFlow ERP
+                  </div>
                 </div>
                 <div className="rounded-lg border border-primary/20 bg-primary/5 px-3 py-2">
-                  <div className="text-sm font-semibold text-foreground">FinanceFlow</div>
+                  <div className="text-sm font-semibold text-foreground">
+                    FinanceFlow
+                  </div>
                 </div>
                 <div className="rounded-lg border border-primary/20 bg-primary/5 px-3 py-2">
-                  <div className="text-sm font-semibold text-foreground">MepFlow</div>
+                  <div className="text-sm font-semibold text-foreground">
+                    MepFlow
+                  </div>
                 </div>
                 <div className="rounded-lg border border-primary/20 bg-primary/5 px-3 py-2">
-                  <div className="text-sm font-semibold text-foreground">DataBridge</div>
+                  <div className="text-sm font-semibold text-foreground">
+                    DataBridge
+                  </div>
                 </div>
               </div>
             </div>
@@ -146,7 +165,8 @@ export default function Products() {
           Integrated Business Solutions
         </h2>
         <p className="mt-3 max-w-prose text-foreground/85">
-          Enterprise platforms purpose-built for specific industries and workflows.
+          Enterprise platforms purpose-built for specific industries and
+          workflows.
         </p>
       </Section>
 
