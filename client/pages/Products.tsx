@@ -141,9 +141,18 @@ export default function Products() {
       </Section>
 
       {/* Product Tiles Section */}
+      <Section className="mt-16" delay={0.1}>
+        <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
+          Integrated Business Solutions
+        </h2>
+        <p className="mt-3 max-w-prose text-foreground/85">
+          Enterprise platforms purpose-built for specific industries and workflows.
+        </p>
+      </Section>
+
       <Section
-        className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-6"
-        delay={0.1}
+        className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6"
+        delay={0.15}
       >
         {(ordered.length ? ordered : []).map((p) => (
           <TiltCard key={p.id} className="h-full">
